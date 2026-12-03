@@ -23,6 +23,8 @@ The ROMs the build needs are in [roms/](roms/), with where each one comes from. 
 English C64 ROM 1.3e is jani's translation), from jani's page
 [The Final Chesscard - World of Jani](https://blog.worldofjani.com/?p=3460), where they have been available for years.
 
+https://csdb.dk/release/?id=266404
+
 ## Build
 
 Python 3.7 or later, nothing else (the tools include their own 6502 assembler).
