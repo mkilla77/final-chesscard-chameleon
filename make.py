@@ -1,7 +1,7 @@
-"""Build the Turbo Chameleon 64 edition of The Final ChessCard from your own ROM files.
+"""Build the Turbo Chameleon 64 edition of The Final ChessCard from the ROM files in roms/.
 
 usage: python make.py            -> build/TFCC_CHAMELEON.crt
-Needs Python 3 only. Put the ROMs in roms/ first (see roms/README.md), or set env TFCC_ROMS to their folder.
+Needs Python 3 only. The ROMs are in roms/ (see roms/README.md); env TFCC_ROMS points to another folder.
 
 Steps:
   1. check the ROM files (SHA-1)

@@ -1,6 +1,4 @@
-# ROMs are not part of the repository: only the README in roms/
-roms/*
-!roms/README.md
+# Build output and local test files
 *.bin
 *.crt
 *.d64
@@ -9,3 +7,11 @@ build/
 work/
 __pycache__/
 *.pyc
+
+# The ROMs the build needs are part of the repository (see roms/README.md); other files in roms/ are not
+roms/*
+!roms/README.md
+!roms/TFCC_BROM_3.6.bin
+!roms/TFCC_BROM_1.5.bin
+!roms/TFCC_CROM_1.3e.bin
+!roms/eapi_am29f040_v1.4.bin

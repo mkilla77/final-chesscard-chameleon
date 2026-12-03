@@ -11,15 +11,23 @@ and a small "glue" layer stands in for the card's hardware: the two latches, the
 Status: **v1.2**, tested on a Turbo Chameleon 64 V2 (docking station, core Beta-9r). The user manual of the
 cartridge is [docs/RELEASE_README.txt](docs/RELEASE_README.txt).
 
-This repository has the tools and sources only. **No ROMs, no `.crt`.** The ROMs are TASC's software (the English
-C64 ROM 1.3e is jani's translation); you need your own copies to build.
+## Download
+
+The ready cartridge is on the [Releases page](https://github.com/mkilla77/final-chesscard-chameleon/releases/latest):
+`TFCC_Chameleon_port_v1.2.crt`, or the zip with the `.crt`, the two original ChessCard disks and the manual. Copy
+the `.crt` to the Chameleon's SD card and start it from the file browser in cartridge slot 3 or 4; the manual has the
+details. It runs only on a Turbo Chameleon 64 (it needs the Chameleon's MMU), not in VICE, on an EasyFlash 3 or on an
+Ultimate.
+
+The ROMs the build needs are in [roms/](roms/), with where each one comes from. They are TASC's software (the
+English C64 ROM 1.3e is jani's translation), from jani's page
+[The Final Chesscard - World of Jani](https://blog.worldofjani.com/?p=3460), where they have been available for years.
 
 ## Build
 
 Python 3.7 or later, nothing else (the tools include their own 6502 assembler).
 
-1. Put your ROM files in `roms/` (list and checksums in [roms/README.md](roms/README.md)).
-2. `python make.py`
+1. `python make.py` (it uses the ROMs in `roms/`; list and checksums in [roms/README.md](roms/README.md))
 
 The result is `build/TFCC_CHAMELEON.crt`. With the listed ROMs it is byte for byte the released v1.2
 (SHA-1 `5575d0ec9e25a0790765c133f7e0b5bb40fa6ba9`); `make.py` prints that.
@@ -107,14 +115,22 @@ The no-slot version in `docs/NOSLOT_PLAN.md` (`build_noslot.py`, `src/noslot_loa
 ## License
 
 The tools, sources, patch lists and documents in this repository are under the MIT license ([LICENSE](LICENSE)).
-It does not cover The Final ChessCard ROMs (TASC's software, and jani's English C64 ROM), which are not included,
-nor a `.crt` built from them: such a build contains patched copies of those ROMs and is for your own use.
+
+It does not cover the files in `roms/` or a `.crt` built from them (the released one included):
+- The Final ChessCard ROMs are TASC's software (1989/1990); the English C64 ROM 1.3e is jani's translation. They are
+  here as published on jani's page, so the build works out of the box, and the `.crt` contains patched copies of
+  them. If you hold the rights to them and want them removed, please open an issue.
+- The EasyFlash driver EAPI is by Thomas 'skoe' Giesel, under the zlib license.
 
 ## Credits
 
 - The Final ChessCard: TASC, Rotterdam, 1989/1990.
-- English C64 ROM 1.3e: jani ([worldofjani.com](https://blog.worldofjani.com/?p=3460)).
+- English C64 ROM 1.3e, and the ROM and disk downloads: jani
+  ([The Final Chesscard - World of Jani](https://blog.worldofjani.com/?p=3460)).
 - Turbo Chameleon 64: Individual Computers.
-- EasyFlash and its EAPI flash driver: the EasyFlash project.
+- EasyFlash and its EAPI flash driver: Thomas 'skoe' Giesel ([skoe.de/easyflash](https://skoe.de/easyflash/)).
 - Reference for the card's hardware: the ChessCard emulation in MAME (`src/devices/bus/c64/fcc.cpp`) and Denise.
 - Chameleon port: 2026.
+
+More about the card: [jani's page](https://blog.worldofjani.com/?p=3460) and
+[Spacious Mind](https://www.spacious-mind.com/html/the_final_chess_card_for_commo.html).

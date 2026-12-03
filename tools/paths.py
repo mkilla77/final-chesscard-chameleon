@@ -1,6 +1,6 @@
 """Where the tools find the ROMs and put their output.
 
-roms/   your own ROM files (not in the repository, see roms/README.md); override with env TFCC_ROMS
+roms/   the ROM files the build needs (see roms/README.md); override with env TFCC_ROMS
 build/  everything make.py produces
 work/   screenshots and logs from the simulation tools
 The simulators also need the stock C64 ROMs (kernal, basic, chargen); by default they are in roms/ too, override

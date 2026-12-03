@@ -1,0 +1,5 @@
+# ROM images and C64 files: never convert line endings
+*.bin binary
+*.crt binary
+*.d64 binary
+*.prg binary
