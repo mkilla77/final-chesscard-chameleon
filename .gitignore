@@ -1,0 +1,11 @@
+# ROMs are not part of the repository: only the README in roms/
+roms/*
+!roms/README.md
+*.bin
+*.crt
+*.d64
+*.prg
+build/
+work/
+__pycache__/
+*.pyc
